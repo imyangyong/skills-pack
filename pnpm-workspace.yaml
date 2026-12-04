@@ -4,6 +4,7 @@ catalogMode: prefer
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - eslint@10.14.0
+  - skills@1.10.1
 
 trustPolicy: no-downgrade
 
@@ -26,7 +27,7 @@ catalogs:
     eslint-plugin-sonarjs: ^4.2.2
     nano-staged: ^1.0.2
     simple-git-hooks: ^2.14.0
-    skills: ^1.7.4
+    skills: ^1.10.1
     tsx: ^4.23.15
     typescript: ^6.0.3
     yaml: ^2.9.1
