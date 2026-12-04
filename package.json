@@ -22,14 +22,22 @@
     "opencode",
     "cursor"
   ],
+  "bin": {
+    "imyangyong-skills": "./bin/cli.mjs"
+  },
   "files": [
+    "bin",
     "skills"
   ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
+    "clean:global": "node bin/cli.mjs clean global",
+    "clean:local": "node bin/cli.mjs clean local",
     "gen": "tsx scripts/gen.ts",
+    "install:global": "node bin/cli.mjs global",
+    "install:local": "node bin/cli.mjs local",
     "lint": "pnpm run gen --check && eslint",
     "release": "bumpp",
     "test": "tsx scripts/test.ts",
@@ -37,7 +45,11 @@
     "prepare": "git config core.hooksPath .githooks && simple-git-hooks"
   },
   "scripts-info": {
+    "clean:global": "Remove skills managed by this pack from global directory",
+    "clean:local": "Remove skills managed by this pack from current directory",
     "gen": "Sync package.json `skills` field and README table from meta.ts",
+    "install:global": "Install this skill pack into global agent directories (~/.agents)",
+    "install:local": "Install this skill pack into current project (./.agents)",
     "lint": "Check generated files are in sync and code style",
     "release": "Bump version and publish a release",
     "test": "Install the pack into a temp project and verify every skill lands",
@@ -140,6 +152,9 @@
     "anthropics/skills/skills/frontend-design",
     "vercel-labs/agent-browser"
   ],
+  "dependencies": {
+    "skills": "catalog:cli"
+  },
   "devDependencies": {
     "@antfu/eslint-config": "catalog:cli",
     "@types/node": "catalog:types",
@@ -149,7 +164,6 @@
     "eslint-plugin-sonarjs": "catalog:cli",
     "nano-staged": "catalog:cli",
     "simple-git-hooks": "catalog:cli",
-    "skills": "catalog:cli",
     "tsx": "catalog:cli",
     "typescript": "catalog:cli",
     "yaml": "catalog:cli"

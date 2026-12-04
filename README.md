@@ -10,7 +10,31 @@ A hand-picked set of [agent skills](https://agentskills.io) from across the ecos
 
 Powered by the [`skills` CLI](https://github.com/vercel-labs/skills) and [skills-npm](https://github.com/antfu/skills-npm).
 
-## Setup
+## CLI Usage (`pnpm dlx`)
+
+Install the curated skill pack directly to your **global** user directory (`~/.agents/skills` + global agent directories) or **local** project directory (`./.agents/skills`), with filtering and cleanup support:
+
+```bash
+# Install all skills globally / locally
+pnpm dlx @imyangyong/skills global
+pnpm dlx @imyangyong/skills local
+
+# Filter by agent, category, or include/exclude glob (comma-separated or repeated)
+pnpm dlx @imyangyong/skills global -a claude-code -e "vue-*,lark-*"
+pnpm dlx @imyangyong/skills local -c Workflow,Writing -a claude-code,cursor
+pnpm dlx @imyangyong/skills global -s "antfu*"
+
+# Preview without installing
+pnpm dlx @imyangyong/skills global --dry-run
+pnpm dlx @imyangyong/skills list -c Workflow
+
+# Clean only skills belonging to this pack (safe for manually installed skills)
+pnpm dlx @imyangyong/skills clean global
+pnpm dlx @imyangyong/skills clean global -s "lark-*"
+pnpm dlx @imyangyong/skills clean local
+```
+
+## Setup (Project Dependency Sync)
 
 Install the [`skills` CLI](https://github.com/vercel-labs/skills) and this pack as dev dependencies, then hook `skills experimental_sync` into your `prepare` script:
 

@@ -230,6 +230,10 @@ catalogs:
 importers:
 
   .:
+    dependencies:
+      skills:
+        specifier: catalog:cli
+        version: 1.7.4
     devDependencies:
       '@antfu/eslint-config':
         specifier: catalog:cli
@@ -255,9 +259,6 @@ importers:
       simple-git-hooks:
         specifier: catalog:cli
         version: 2.14.0
-      skills:
-        specifier: catalog:cli
-        version: 1.7.4
       tsx:
         specifier: catalog:cli
         version: 4.23.15
